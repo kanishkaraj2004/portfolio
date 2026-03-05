@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanishka Raj • deep modern portfolio</title>
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0b0f1c;        
+      color: #e2e8f0;              
+      line-height: 1.7;
+      font-weight: 400;
+      scroll-behavior: smooth;
+    }
+
+    
+    .container {
+      width: 85%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px 70px;
+    }
+
+    
+    .hero {
+      text-align: center;
+      padding: 110px 20px 90px;
+      background: linear-gradient(145deg, #1e1430, #2b1b3a, #1f2b4b);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+      box-shadow: 0 25px 40px -15px #0e0a1f;
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 70% 30%, rgba(255, 140, 200, 0.15), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 25px;
+      border: 4px solid #cf9aff;
+      box-shadow: 0 25px 40px -10px #b17cf0;
+      transition: transform 0.4s ease, border-color 0.3s;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero img:hover {
+      transform: scale(1.05) rotate(1.5deg);
+      border-color: #ffbe5c;
+      box-shadow: 0 30px 50px -10px #d5a1ff;
+    }
+
+    .hero h1 {
+      font-size: 3.6rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #f5e6ff, #ffd6b0, #a7d0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 20px rgba(255, 160, 210, 0.5);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: #c7d2fe;
+      margin-bottom: 8px;
+      font-weight: 350;
+      text-shadow: 0 2px 5px #00000030;
+      z-index: 2;
+      position: relative;
+    }
+
+    .hero p a {
+      color: #ffbe5c;
+      text-decoration: none;
+      border-bottom: 2px solid #ad7be9;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .hero p a:hover {
+      color: white;
+      border-bottom-color: #ffb26b;
+    }
+
+    
+    .section {
+      margin-top: 70px;
+      background: rgba(18, 25, 45, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px;
+      padding: 40px 45px;
+      box-shadow: 0 30px 50px -20px #03050b, 0 0 0 1px rgba(210, 180, 255, 0.15) inset;
+      border: 1px solid rgba(150, 130, 220, 0.2);
+    }
+
+    .section:first-of-type {
+      margin-top: 20px;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 35px;
+      padding-bottom: 12px;
+      border-bottom: none;
+      color: #f0e7ff;
+      letter-spacing: -0.01em;
+      position: relative;
+      display: inline-block;
+      background: linear-gradient(145deg, #ffe7b0, #cbacff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 120px;
+      height: 5px;
+      background: linear-gradient(90deg, #b37bf5, #eda16b, #73a0ff);
+      border-radius: 8px;
+      box-shadow: 0 0 15px #b28aff;
+    }
+
+    
+    .section p {
+      margin-bottom: 24px;
+      background: rgba(12, 18, 34, 0.8);
+      padding: 28px 32px;
+      border-radius: 32px;
+      border: 1px solid rgba(255, 220, 150, 0.2);
+      box-shadow: 0 20px 30px -15px #000000, 0 0 0 1px #2f2848 inset;
+      transition: all 0.25s ease;
+      color: #e0dcf2;
+      font-size: 1.1rem;
+      backdrop-filter: blur(5px);
+    }
+
+    .section p:hover {
+      transform: translateY(-6px);
+      border-color: #cb9eff;
+      box-shadow: 0 30px 45px -18px #c896ff, 0 0 0 2px #9f7aea inset;
+      background: rgba(20, 28, 48, 0.9);
+    }
+
+    .section p b {
+      color: #fbd38d;
+      font-weight: 700;
+      font-size: 1.3rem;
+      background: linear-gradient(145deg, #ffb8b8, #ffd6a0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    
+    .project {
+      background: rgba(24, 20, 40, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 36px 38px;
+      margin-bottom: 32px;
+      border-radius: 48px;
+      border: 1px solid rgba(200, 160, 255, 0.3);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+      box-shadow: 0 30px 35px -20px #03000c, 0 8px 0 -4px #2f2655 inset, 0 0 0 1px #57457a inset;
+    }
+
+    .project:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: #cb9eff;
+      box-shadow: 0 45px 50px -25px #a06eff, 0 10px 0 -6px #6b4f9f inset;
+      background: rgba(34, 28, 54, 0.9);
+    }
+
+    .project b {
+      font-size: 1.9rem;
+      font-weight: 750;
+      background: linear-gradient(145deg, #fdd49c, #e0b0ff, #7fb7ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    .project p {
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      border: none;
+      color: #cfd9f0;
+      font-size: 1.07rem;
+      margin-bottom: 14px;
+    }
+
+    .project p:last-of-type {
+      background: #101624;
+      padding: 18px 24px;
+      border-radius: 38px;
+      font-size: 1rem;
+      border-left: 8px solid #b280df;
+      color: #e4d2ff;
+      font-weight: 450;
+      margin-top: 24px;
+      box-shadow: inset 0 1px 5px #2c1b47;
+      backdrop-filter: blur(4px);
+    }
+
+    
+    ul {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    li {
+      margin-bottom: 22px;
+      padding: 20px 20px 20px 55px;
+      position: relative;
+      font-size: 1.08rem;
+      color: #e0dcfc;
+      background: rgba(16, 20, 34, 0.7);
+      backdrop-filter: blur(5px);
+      border-radius: 60px;
+      border: 1px solid #3b2e5c;
+      transition: background 0.2s, border-color 0.2s;
+      box-shadow: 0 10px 15px -10px #000;
+    }
+
+    li:hover {
+      background: #222a44;
+      border-color: #ba9eff;
+    }
+
+    li::before {
+      content: "✨";
+      position: absolute;
+      left: 22px;
+      top: 18px;
+      font-size: 1.8rem;
+      color: #ffbe5c;
+      text-shadow: 0 0 12px #ffb347;
+    }
+
+    
+    .section p:has(+ p) {
+      /* nothing extra */
+    }
+
+    .section p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    
+    footer {
+      text-align: center;
+      padding: 45px 20px;
+      margin-top: 110px;
+      background: linear-gradient(145deg, #090416, #1d1535);
+      border-top: 2px solid #553c8b;
+      color: #b7a6e6;
+      font-size: 1.1rem;
+      font-weight: 350;
+      letter-spacing: 1px;
+      box-shadow: 0 -20px 35px -10px #3b2d5e;
+    }
+
+    footer p {
+      color: #ddc8ff;
+    }
+
+    /* responsiveness */
+    @media (max-width: 750px) {
+      .container {
+        width: 95%;
+        padding: 20px 8px;
+      }
+      .hero h1 {
+        font-size: 2.6rem;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      .project {
+        padding: 26px 22px;
+      }
+      .hero img {
+        width: 140px;
+        height: 140px;
+      }
+      .section {
+        padding: 30px 20px;
+      }
+      li {
+        padding: 16px 16px 16px 48px;
+      }
+      li::before {
+        left: 16px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+<div class="hero">
+  <img src="pic.jpg" alt="Kanishka Raj">
+  <h1>Kanishka Raj</h1>
+  <p>Email : kanishkaraj2004@gmail.com | Mobile : 9430460090</p>
+  <p>LinkedIn : <a href="https://www.linkedin.com/in/kanishka-raj-94b75028b/">https://www.linkedin.com/in/kanishka-raj-94b75028b/</a></p>
+</div>
+
+
+<div class="container">
+
+  
+  <div class="section">
+    <h2>Education</h2>
+    <p>
+      <b>Banasthali Vidyapith, Rajasthan</b><br>
+      B.Tech in Information Technology; CGPA: 9.17<br>
+      Banasthali, Rajasthan<br>
+      July 2023 – May 2027
+    </p>
+    <p>
+      <b>Shivam Convent High School, Patna</b><br>
+      Class 12th, CBSE; Percentage: 79%<br>
+      Patna, Bihar<br>
+      April 2020 – March 2022
+    </p>
+    <p>
+      <b>St. Joseph’s Convent High School, Patna</b><br>
+      Class 10th, ICSE; Percentage: 96%<br>
+      Patna, Bihar<br>
+      April 2010 – March 2020
+    </p>
+  </div>
+
+  
+  <div class="section">
+    <h2>Projects</h2>
+    <div class="project">
+      <b>My Gym Fitness Website (Frontend)</b>
+      <p>Developed a fitness website frontend using HTML5, CSS3, JavaScript, and Bootstrap, featuring services, membership plans, and contact forms. Implemented a desktop-friendly UI, improving user navigation by 20% and gaining experience in responsive design, interactive features, and frontend development best practices.</p>
+    </div>
+    <div class="project">
+      <b>VISION IRL</b>
+      <p>Created an offline assistive application for visually impaired users using on-device AI, featuring real-time object detection, gesture recognition, and voice feedback. Optimized YOLOv8 and HRNet models to run on Snapdragon NPU, achieving 15–20 FPS real-time inference. Implemented offline voice commands and audio guidance for hands-free navigation.</p>
+      <p>Tech Stack: Python, YOLOv8, HRNet (ONNX), Snapdragon SDK, Vosk, Kivy, NumPy, Edge AI Toolkit.</p>
+    </div>
+    <div class="project">
+      <b>Online Museum Ticketing System for Rajasthan</b>
+      <p>Created an online museum ticketing system for Jaipur using HTML, CSS, JavaScript, React, Node.js, and SQL, allowing users to view museum details, book tickets, and make secure payments via Stripe. Integrated a rule-based Flask chatbot handling over 20 predefined queries, improving user assistance and desktop navigation while ensuring efficient backend performance.</p>
+    </div>
+    <div class="project">
+      <b>Book Recommender System</b>
+      <p>Developed a book recommendation system using collaborative filtering in Python to suggest books based on user preferences. Implemented with Flask, Jupyter Notebook, HTML, CSS, pandas, and scikit-learn, handling 270,000+ books and generating personalized recommendations for thousands of users.</p>
+    </div>
+  </div>
+
+  
+  <div class="section">
+    <h2>Certifications and Achievements</h2>
+    <ul>
+      <li>Internal Hackathon for Smart India Hackathon 2024: Selected as a winning team in the internal hackathon at Banasthali Vidyapith for Smart India Hackathon, ranked among the Top 10 teams, showcasing innovation and teamwork.</li>
+      <li>Innovation Mela 2024: Secured 1st position as a member of Team for developing an innovative solution in a competition organized by NASSCOM Foundation and ThingQbator.</li>
+      <li>Qualcomm Edge AI Hackathon — Bengaluru — June 2025: Selected among the top teams from 650+ participants across India for the Vision IRL project, demonstrating expertise in edge AI and assistive technology.</li>
+      <li>NPTEL Certification: Received an Elite Certification in Machine Learning from IIT Madras with a score of 65%.</li>
+      <li>Extra-curriculars: Participated in the Mass Demonstration at the closing ceremony of the Intramural Programme and served as a member of NSS, contributing to social service initiatives.</li>
+    </ul>
+  </div>
+
+  
+  <div class="section">
+    <h2>Skills</h2>
+    <p>Proficient in C, C++, and Python, with hands-on experience in Data Structures and Algorithms, OOPs, DBMS, SQL, Computer Networks, Theory of Computation, Machine Learning, and Software Engineering.</p>
+    <p>Experienced in building full-stack web applications using HTML, CSS, JavaScript, React, and Node.js, implementing efficient algorithms, working with databases, and managing academic and personal projects with defined timelines.</p>
+  </div>
+
+</div> 
+
+
+<footer>
+  <p>© 2026 Kanishka Raj</p>
+</footer>
+
+</body>
+</html>
